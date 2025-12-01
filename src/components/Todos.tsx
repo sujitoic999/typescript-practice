@@ -12,8 +12,9 @@ const Todos: React.FC<{ items: Todo[]; onRemoveTodo: (id: string) => void }> = (
             {props.items.map((item) => (
                 <TodoItem
                     key={item.id}
+                    id={item.id}
                     text={item.text}
-                    onRemoveTodo={props.onRemoveTodo.bind(null, item.id)}
+                    onRemoveTodo={props.onRemoveTodo}
                 />
             ))}
         </ul>
