@@ -1,11 +1,13 @@
-import React from "react"
-import Todo from "../models/todo"
+import classes from './TodoItem.module.css';
 
-const TodoItem: React.FC<{ text: string, key: string, deleteTodo: (key: string) => void }> = (props) => {
-    console.log("TodoItem", props)
+const TodoItem: React.FC<{ text: string; onRemoveTodo: () => void }> = (
+    props
+) => {
     return (
-        <li onClick={() => props.deleteTodo(props.key)}>{props.text}</li>
-    )
-}
+        <li className={classes.item} onClick={props.onRemoveTodo}>
+            {props.text}
+        </li>
+    );
+};
 
-export default TodoItem
+export default TodoItem;

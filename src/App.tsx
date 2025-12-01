@@ -1,21 +1,30 @@
 import { useState } from 'react';
+
 import NewTodo from './components/NewTodo';
 import Todos from './components/Todos';
 import Todo from './models/todo';
+
 function App() {
-  const [todos, setTodos] = useState<Todo[]>([])
-  const addTodoHandler = (todoText: string): void => {
+  const [todos, setTodos] = useState<Todo[]>([]);
+
+  const addTodoHandler = (todoText: string) => {
     const newTodo = new Todo(todoText);
-    setTodos([...todos, newTodo])
-  }
-  const deleteTodo = (key: string): void => {
-    console.log(key);
-  }
-  console.log("todos", todos)
+
+    setTodos((prevTodos) => {
+      return prevTodos.concat(newTodo);
+    });
+  };
+
+  const removeTodoHandler = (todoId: string) => {
+    setTodos((prevTodos) => {
+      return prevTodos.filter(todo => todo.id !== todoId);
+    });
+  };
+
   return (
-    <div >
+    <div>
       <NewTodo onAddTodo={addTodoHandler} />
-      <Todos items={todos} deleteTodo={deleteTodo} />
+      <Todos items={todos} onRemoveTodo={removeTodoHandler} />
     </div>
   );
 }
